@@ -1,0 +1,22 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.x'
+      - name: Verify Format
+        run: make format-check
+      - name: Build
+        run: make build
+      - name: Lint
+        run: make lint
+      - name: Test Coverage
+        run: make test coverage
+      - name: Scan for known vulnerabilities
+        run: make vulncheck
